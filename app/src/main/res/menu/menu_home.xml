@@ -1,0 +1,19 @@
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:id="@+id/action_logout"
+        android:title="Salir"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_conf"
+        android:title="Configuraciones"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_vincular_cuidador"
+        android:title="Vincular Cuidador"
+        android:icon="@android:drawable/ic_menu_manage"
+        app:showAsAction="never" />
+</menu>

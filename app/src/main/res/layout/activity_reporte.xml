@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="24dp"
+    android:background="#F5F5F7">
+
+    <!-- Título -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Generar Reporte PDF"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        android:textColor="#44749D"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginBottom="24dp"/>
+
+    <!-- Descripción -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Genera un reporte en PDF con las fechas, horas y medicamentos consumidos."
+        android:textSize="16sp"
+        android:textColor="#333333"
+        android:layout_marginBottom="16dp"/>
+
+    <!-- Botón Generar PDF -->
+    <Button
+        android:id="@+id/btnGenerarPDF"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Generar PDF"
+        android:backgroundTint="#44749D"
+        android:textColor="@android:color/white"
+        android:layout_marginBottom="12dp"/>
+
+    <!-- Botón Descargar -->
+    <Button
+        android:id="@+id/btnDescargarPDF"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Descargar"
+        android:backgroundTint="#5AA9E6"
+        android:textColor="@android:color/white"
+        android:layout_marginBottom="12dp"/>
+
+    <!-- Botón Enviar por correo -->
+    <Button
+        android:id="@+id/btnEnviarCorreo"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Enviar por correo"
+        android:backgroundTint="#5AA9E6"
+        android:textColor="@android:color/white"
+        android:layout_marginBottom="24dp"/>
+
+    <!-- Vista previa o mensaje de estado -->
+    <TextView
+        android:id="@+id/tvEstado"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Ningún reporte generado aún."
+        android:textColor="#777777"
+        android:textSize="14sp"
+        android:gravity="center_horizontal"
+        android:layout_marginTop="12dp"/>
+</LinearLayout>

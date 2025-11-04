@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Tema principal de la app -->
+    <style name="Theme.Meditrack" parent="Theme.MaterialComponents.Light.DarkActionBar">
+        <!-- Colores principales -->
+        <item name="colorPrimary">#186C94</item>
+        <item name="colorPrimaryVariant">#186C94</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+
+        <item name="colorSecondary">#186C94</item>
+        <item name="colorSecondaryVariant">#14536D</item>
+        <item name="colorOnSecondary">@android:color/white</item>
+
+        <!-- Fondo por defecto -->
+        <item name="android:windowBackground">@android:color/white</item>
+
+        <!-- Tipografía -->
+        <item name="android:fontFamily">@font/poppins_medium</item>
+
+        <!-- Sin ActionBar si quieres usar Toolbar propia -->
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+
+
+    </style>
+
+</resources>
