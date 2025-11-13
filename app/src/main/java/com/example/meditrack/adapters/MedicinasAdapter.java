@@ -9,7 +9,7 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.meditrack.R;
-import com.example.meditrack.models.ResponseMedicinaDto;
+import com.example.meditrack.dto.paciente.medicina.ResponseMedicinaDto;
 
 import java.text.SimpleDateFormat;
 import java.util.List;

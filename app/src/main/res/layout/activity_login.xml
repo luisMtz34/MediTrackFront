@@ -51,23 +51,24 @@
 
         <!-- Campo de correo electrónico -->
         <com.google.android.material.textfield.TextInputLayout
-            android:id="@+id/inputCorreo"
+            android:id="@+id/inputTelefono"
             style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:hint="Correo electrónico"
+            android:hint="Número de teléfono"
             app:boxStrokeColor="#4A90E2"
-            app:startIconDrawable="@drawable/ic_email"
+            app:startIconDrawable="@drawable/llamar"
             app:startIconTint="#4A90E2"
             app:layout_constraintTop_toBottomOf="@id/separador1"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent">
 
             <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/etCorreo"
+                android:id="@+id/etTelefono"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:inputType="textEmailAddress"
+                android:inputType="phone"
+                android:maxLength="10"
                 android:textColor="#1E1E1E"
                 android:fontFamily="@font/poppins_medium" />
         </com.google.android.material.textfield.TextInputLayout>
@@ -84,7 +85,7 @@
             app:startIconDrawable="@drawable/ic_lock"
             app:startIconTint="#4A90E2"
             app:passwordToggleEnabled="true"
-            app:layout_constraintTop_toBottomOf="@id/inputCorreo"
+            app:layout_constraintTop_toBottomOf="@id/inputTelefono"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent">
 

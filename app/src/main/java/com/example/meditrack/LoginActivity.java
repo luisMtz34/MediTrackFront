@@ -38,7 +38,7 @@ public class LoginActivity extends AppCompatActivity {
 
         setContentView(R.layout.activity_login);
 
-        etCorreo = findViewById(R.id.etCorreo);
+        etCorreo = findViewById(R.id.etTelefono);
         etPassword = findViewById(R.id.etPassword);
         btnIngresar = findViewById(R.id.btnIngresar);
         tvRegistrar = findViewById(R.id.tvRegistro);
@@ -74,20 +74,20 @@ public class LoginActivity extends AppCompatActivity {
         apiService = RetrofitCliente.getClient(this).create(MedicineApi.class);
 
         btnIngresar.setOnClickListener(v -> {
-            String email = etCorreo.getText().toString().trim();
+            String phoneNumber = etCorreo.getText().toString().trim();
             String password = etPassword.getText().toString().trim();
 
-            if (email.isEmpty() || password.isEmpty()) {
+            if (phoneNumber.isEmpty() || password.isEmpty()) {
                 Toast.makeText(this, "Completa todos los campos", Toast.LENGTH_SHORT).show();
                 return;
             }
 
-            login(email, password);
+            login(phoneNumber, password);
         });
     }
 
-    private void login(String email, String password) {
-        UserLoginRequest request = new UserLoginRequest(email, password);
+    private void login(String phoneNumber, String password) {
+        UserLoginRequest request = new UserLoginRequest(phoneNumber, password);
 
         Call<Map<String, String>> call = apiService.login(request);
 
@@ -99,40 +99,38 @@ public class LoginActivity extends AppCompatActivity {
                     String accessToken = tokens.get("accessToken");
                     String refreshToken = tokens.get("refreshToken");
 
+                    // 🔹 Limpiar token previo antes de guardar
+                    TokenManager tokenManager = new TokenManager(LoginActivity.this);
+                    tokenManager.clear();
+
+                    // 🔹 Guardar nuevos tokens
+                    tokenManager.saveTokens(accessToken, refreshToken);
+
+                    // 🔹 Leer claims del JWT
                     JWT jwt = new JWT(accessToken);
                     String nombre = jwt.getClaim("name").asString();
-                    String rol = jwt.getClaim("rol").asString(); // Paciente o Cuidador
+                    String rol = jwt.getClaim("rol").asString();
                     String correo = jwt.getClaim("sub").asString();
-
-                    // Guardar tokens
-                    TokenManager tokenManager = new TokenManager(LoginActivity.this);
-                    tokenManager.saveTokens(accessToken, refreshToken);
 
                     Toast.makeText(LoginActivity.this, "Inicio exitoso ✅", Toast.LENGTH_SHORT).show();
 
+                    // 🔹 Redirigir según el rol
                     Intent intent;
                     if ("CUIDADOR".equalsIgnoreCase(rol)) {
                         intent = new Intent(LoginActivity.this, HomeCuidadorActivity.class);
                     } else {
                         intent = new Intent(LoginActivity.this, HomeActivity.class);
                     }
+
                     intent.putExtra("nombreUsuario", nombre);
                     intent.putExtra("rolUsuario", rol);
                     startActivity(intent);
                     finish();
 
-                    // También puedes guardar tokens en SharedPreferences
-                    getSharedPreferences("auth", MODE_PRIVATE)
-                            .edit()
-                            .putString("accessToken", accessToken)
-                            .putString("refreshToken", refreshToken)
-                            .apply();
-
                 } else {
                     Toast.makeText(LoginActivity.this, "Credenciales incorrectas", Toast.LENGTH_SHORT).show();
                 }
             }
-
 
             @Override
             public void onFailure(Call<Map<String, String>> call, Throwable t) {
@@ -140,4 +138,5 @@ public class LoginActivity extends AppCompatActivity {
             }
         });
     }
+
 }

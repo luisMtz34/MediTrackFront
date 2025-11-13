@@ -14,7 +14,8 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.auth0.android.jwt.JWT;
 import com.example.meditrack.adapters.PacienteAdapter;
-import com.example.meditrack.models.ResponsePacienteDto;
+import com.example.meditrack.dto.paciente.cuidador.ResponseCuidadorDto;
+import com.example.meditrack.dto.paciente.paciente.ResponsePacienteDto;
 import com.example.meditrack.models.TokenManager;
 import com.example.meditrack.network.MedicineApi;
 import com.example.meditrack.network.RetrofitCliente;
@@ -30,7 +31,7 @@ public class HomeCuidadorActivity extends AppCompatActivity {
 
     private RecyclerView recyclerPacientes;
     private PacienteAdapter adapter;
-    private TextView tvBienvenidoCuidador;
+    private TextView tvBienvenidoCuidador, tvCodigoVinculacion;
     private FloatingActionButton btnAgregarPaciente;
     private MedicineApi api;
 
@@ -39,37 +40,59 @@ public class HomeCuidadorActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_home_cuidador);
 
-        // Configurar Toolbar
+        // Toolbar
         Toolbar toolbar = findViewById(R.id.toolbarHomeCuidador);
         setSupportActionBar(toolbar);
         getSupportActionBar().setDisplayShowTitleEnabled(false);
 
-        // Inicializar vistas
+        // Vistas
         tvBienvenidoCuidador = findViewById(R.id.tvBienvenidoCuidador);
+        tvCodigoVinculacion = findViewById(R.id.tvCodigoVinculacion);
         recyclerPacientes = findViewById(R.id.recyclerPacientes);
         btnAgregarPaciente = findViewById(R.id.btnAgregarPaciente);
         recyclerPacientes.setLayoutManager(new LinearLayoutManager(this));
 
-        // Inicializar API y token
+        // API y token
         api = RetrofitCliente.getClient(this).create(MedicineApi.class);
         TokenManager tokenManager = new TokenManager(this);
         String accessToken = tokenManager.getAccessToken();
 
-        // Mostrar nombre del cuidador desde el token
+        // Mostrar nombre desde el token
         if (accessToken != null) {
             JWT jwt = new JWT(accessToken);
             String name = jwt.getClaim("name").asString();
             if (name != null) {
                 tvBienvenidoCuidador.setText("Bienvenido, " + name.split(" ")[0]);
             }
+
+            cargarDatosCuidador(accessToken);
+
+            cargarPacientes(accessToken);
         }
 
-        // Cargar pacientes
-        cargarPacientes(accessToken);
+        // Botón agregar paciente
+        btnAgregarPaciente.setOnClickListener(v ->
+                startActivity(new Intent(this, RegisterPatientActivity.class)));
+    }
 
-        // Acción del botón para agregar paciente
-        btnAgregarPaciente.setOnClickListener(v -> {
-            startActivity(new Intent(this, RegisterPatientActivity.class));
+    private void cargarDatosCuidador(String token) {
+        api.obtenerMisDatosCuidador("Bearer " + token).enqueue(new Callback<ResponseCuidadorDto>() {
+            @Override
+            public void onResponse(Call<ResponseCuidadorDto> call, Response<ResponseCuidadorDto> response) {
+                if (response.isSuccessful() && response.body() != null) {
+                    String codigo = response.body().getCodigoVinculacion();
+                    tvCodigoVinculacion.setText("Código de vinculación: " + codigo);
+                } else {
+                    tvCodigoVinculacion.setText("Código no disponible");
+                    Toast.makeText(HomeCuidadorActivity.this, "No se pudo obtener el código", Toast.LENGTH_SHORT).show();
+                }
+            }
+
+            @Override
+            public void onFailure(Call<ResponseCuidadorDto> call, Throwable t) {
+                tvCodigoVinculacion.setText("Error de conexión");
+                Toast.makeText(HomeCuidadorActivity.this, "Error: " + t.getMessage(), Toast.LENGTH_SHORT).show();
+            }
         });
     }
 
@@ -78,9 +101,8 @@ public class HomeCuidadorActivity extends AppCompatActivity {
             @Override
             public void onResponse(Call<List<ResponsePacienteDto>> call, Response<List<ResponsePacienteDto>> response) {
                 if (response.isSuccessful() && response.body() != null) {
-                    List<ResponsePacienteDto> pacientes = response.body();
-                    adapter = new PacienteAdapter(pacientes, paciente -> {
-                        // Aquí abrir DetallePacienteActivity si quieres
+                    adapter = new PacienteAdapter(response.body(), paciente -> {
+                        // puedes abrir DetallePacienteActivity aquí
                     });
                     recyclerPacientes.setAdapter(adapter);
                 } else {
@@ -95,15 +117,13 @@ public class HomeCuidadorActivity extends AppCompatActivity {
         });
     }
 
-
-    // Menú superior (3 puntos)
+    // Menú (cerrar sesión)
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
-        getMenuInflater().inflate(R.menu.menu_home, menu);
+        getMenuInflater().inflate(R.menu.menu_home_cuidador, menu);
         return true;
     }
 
-    // Cerrar sesión
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
         if (item.getItemId() == R.id.action_logout) {

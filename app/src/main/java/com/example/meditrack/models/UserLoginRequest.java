@@ -1,20 +1,20 @@
 package com.example.meditrack.models;
 
 public class UserLoginRequest {
-    private String email;
+    private String phoneNumber;
     private String password;
 
-    public UserLoginRequest(String email, String password) {
-        this.email = email;
+    public UserLoginRequest(String phoneNumber, String password) {
+        this.phoneNumber = phoneNumber;
         this.password = password;
     }
 
-    public String getEmail() {
-        return email;
+    public String getphoneNumber() {
+        return phoneNumber;
     }
 
-    public void setEmail(String email) {
-        this.email = email;
+    public void setphoneNumber(String phoneNumber) {
+        this.phoneNumber = phoneNumber;
     }
 
     public String getPassword() {

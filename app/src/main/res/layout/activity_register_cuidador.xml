@@ -90,24 +90,25 @@
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="32dp"
         android:layout_marginTop="16dp"
-        android:hint="Correo Electrónico"
+        android:hint="Número de teléfono"
         app:boxCornerRadiusTopStart="16dp"
         app:boxCornerRadiusTopEnd="16dp"
         app:boxCornerRadiusBottomStart="16dp"
         app:boxCornerRadiusBottomEnd="16dp"
         app:boxStrokeColor="#D50F19"
-        app:startIconDrawable="@drawable/ic_email"
+        app:startIconDrawable="@drawable/llamar"
         app:startIconTint="#1E5B89"
         app:layout_constraintTop_toBottomOf="@id/inputNombreCuidador"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
         <com.google.android.material.textfield.TextInputEditText
-            android:id="@+id/etEmailCuidador"
+            android:id="@+id/etTelefonoCuidador"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:fontFamily="@font/poppins_medium"
-            android:inputType="textEmailAddress"
+            android:inputType="phone"
+            android:maxLength="10"
             android:textColor="#1E1E1E" />
     </com.google.android.material.textfield.TextInputLayout>
 

@@ -27,19 +27,40 @@
         android:layout_margin="16dp"
         android:textColor="@android:color/black" />
 
+
+    <TextView
+        android:id="@+id/tvCuidador"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Cuidador: "
+        android:textSize="16sp"
+        android:textColor="#757575"
+        android:layout_below="@id/tvBienvenido"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="4dp"/>
+
+
+
     <!-- Sección Servicios -->
+
+    <!-- RecyclerView Horizontal para el carrusel -->
+
     <TextView
         android:id="@+id/tvServicios"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_below="@id/tvCuidador"
+        android:layout_alignParentStart="true"
+        android:layout_margin="16dp"
+        android:layout_marginStart="19dp"
+        android:layout_marginTop="44dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginBottom="16dp"
         android:text="Servicios"
-        android:textSize="18sp"
-        android:textStyle="bold"
         android:textColor="#1E88E5"
-        android:layout_below="@id/tvBienvenido"
-        android:layout_margin="16dp"/>
+        android:textSize="18sp"
+        android:textStyle="bold" />
 
-    <!-- RecyclerView Horizontal para el carrusel -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recyclerServicios"
         android:layout_width="match_parent"

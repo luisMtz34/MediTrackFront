@@ -1,14 +1,14 @@
-package com.example.meditrack.models;
+package com.example.meditrack.dto.paciente.cuidador;
 
 public class RequestCuidadorDto {
     private String name;
-    private String email;
+    private String phoneNumber;
     private String password;
     private String relacionConPaciente; // quedará nula por ahora
 
-    public RequestCuidadorDto(String name, String email, String password) {
+    public RequestCuidadorDto(String name, String phoneNumber, String password) {
         this.name = name;
-        this.email = email;
+        this.phoneNumber = phoneNumber;
         this.password = password;
         this.relacionConPaciente = null;
     }
@@ -21,12 +21,12 @@ public class RequestCuidadorDto {
         this.name = name;
     }
 
-    public String getEmail() {
-        return email;
+    public String getphoneNumber() {
+        return phoneNumber;
     }
 
-    public void setEmail(String email) {
-        this.email = email;
+    public void setphoneNumber(String phoneNumber) {
+        this.phoneNumber = phoneNumber;
     }
 
     public String getPassword() {

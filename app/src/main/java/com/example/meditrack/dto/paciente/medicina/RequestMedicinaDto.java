@@ -1,6 +1,4 @@
-package com.example.meditrack.models;
-
-import java.util.Date;
+package com.example.meditrack.dto.paciente.medicina;
 
 public class RequestMedicinaDto {
     private String nombre;

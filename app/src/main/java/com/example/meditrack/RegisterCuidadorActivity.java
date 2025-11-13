@@ -10,8 +10,8 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import com.auth0.android.jwt.JWT;
-import com.example.meditrack.models.RequestCuidadorDto;
-import com.example.meditrack.models.ResponseCuidadorDto;
+import com.example.meditrack.dto.paciente.cuidador.RequestCuidadorDto;
+import com.example.meditrack.dto.paciente.cuidador.ResponseCuidadorDto;
 import com.example.meditrack.models.TokenManager;
 import com.example.meditrack.models.UserLoginRequest;
 import com.example.meditrack.network.MedicineApi;
@@ -25,7 +25,7 @@ import retrofit2.Callback;
 import retrofit2.Response;
 
 public class RegisterCuidadorActivity extends Activity {
-    private EditText etName, etEmail, etPassword;
+    private EditText etName, etphoneNumber, etPassword;
     private Button btnRegister;
     private TextView tvLoginLink;
     private MedicineApi api;
@@ -37,7 +37,7 @@ public class RegisterCuidadorActivity extends Activity {
 
         // Referencias UI
         etName = findViewById(R.id.etNameCuidador);
-        etEmail = findViewById(R.id.etEmailCuidador);
+        etphoneNumber = findViewById(R.id.etTelefonoCuidador);
         etPassword = findViewById(R.id.etPasswordCuidador);
         btnRegister = findViewById(R.id.btnAddCuidador);
         tvLoginLink = findViewById(R.id.tvIniciarSesionCuidador);
@@ -67,7 +67,7 @@ public class RegisterCuidadorActivity extends Activity {
 
     private void registrarCuidador() {
         String nombre = etName.getText().toString().trim();
-        String correo = etEmail.getText().toString().trim();
+        String correo = etphoneNumber.getText().toString().trim();
         String password = etPassword.getText().toString().trim();
 
         if (nombre.isEmpty() || correo.isEmpty() || password.isEmpty()) {
@@ -97,8 +97,8 @@ public class RegisterCuidadorActivity extends Activity {
         });
     }
 
-    private void loginAfterRegister(String email, String password) {
-        UserLoginRequest loginRequest = new UserLoginRequest(email, password);
+    private void loginAfterRegister(String phoneNumber, String password) {
+        UserLoginRequest loginRequest = new UserLoginRequest(phoneNumber, password);
 
         api.login(loginRequest).enqueue(new Callback<Map<String, String>>() {
             @Override

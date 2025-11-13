@@ -1,4 +1,4 @@
-package com.example.meditrack.models;
+package com.example.meditrack.dto.paciente.medicina;
 
 import java.util.Date;
 

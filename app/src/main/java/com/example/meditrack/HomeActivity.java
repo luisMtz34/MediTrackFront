@@ -11,8 +11,8 @@ import androidx.appcompat.widget.Toolbar;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.auth0.android.jwt.JWT;
 import com.example.meditrack.adapters.ServicioAdapter;
+import com.example.meditrack.dto.paciente.paciente.ResponsePacienteDto;
 import com.example.meditrack.models.Servicio;
 import com.example.meditrack.models.TokenManager;
 import com.example.meditrack.network.MedicineApi;
@@ -22,6 +22,7 @@ import com.google.android.material.textfield.TextInputEditText;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 import retrofit2.Call;
 import retrofit2.Callback;
@@ -33,7 +34,7 @@ public class HomeActivity extends AppCompatActivity {
     private ServicioAdapter adapter;
     private List<Servicio> listaServicios;
     private TextView tvBienvenida;
-    private MedicineApi api; // Asegúrate de inicializar Retrofit aquí
+    private MedicineApi api;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -50,6 +51,7 @@ public class HomeActivity extends AppCompatActivity {
         String firstName = (nombre != null && !nombre.isEmpty()) ? nombre.split(" ")[0] : "Usuario";
         tvBienvenida = findViewById(R.id.tvBienvenido);
         tvBienvenida.setText("Bienvenido, " + firstName);
+
 
         // Inicializar RecyclerView
         recyclerServicios = findViewById(R.id.recyclerServicios);
@@ -83,7 +85,47 @@ public class HomeActivity extends AppCompatActivity {
 
         // Inicializar API
         api = RetrofitCliente.getClient(this).create(MedicineApi.class);
+
+        TokenManager tokenManager = new TokenManager(this);
+        String accessToken = tokenManager.getAccessToken();
+
+        if (accessToken != null) {
+            cargarDatosUsuario("Bearer " + accessToken);
+        }
+
     }
+
+    private void cargarDatosUsuario(String token) {
+        api.obtenerMisDatos(token).enqueue(new Callback<ResponsePacienteDto>() {
+            @Override
+            public void onResponse(Call<ResponsePacienteDto> call, Response<ResponsePacienteDto> response) {
+                ResponsePacienteDto paciente = response.body();
+                String nombre = paciente.getName();
+                String cuidador = paciente.getCuidadorName();
+                String rol = "Paciente"; // o según backend
+
+// Mostrar nombre
+                String firstName = (nombre != null && !nombre.isEmpty()) ? nombre.split(" ")[0] : "Usuario";
+                tvBienvenida.setText("Bienvenido, " + firstName);
+
+
+// Mostrar cuidador (si existe)
+                TextView tvCuidador = findViewById(R.id.tvCuidador);
+                if (cuidador != null && !cuidador.isEmpty()) {
+                    tvCuidador.setText("Cuidador: " + cuidador);
+                } else {
+                    tvCuidador.setText("Sin cuidador vinculado");
+                }
+
+            }
+
+            @Override
+            public void onFailure(Call<ResponsePacienteDto> call, Throwable t) {
+                Toast.makeText(HomeActivity.this, "Error de conexión: " + t.getMessage(), Toast.LENGTH_LONG).show();
+            }
+        });
+    }
+
 
     @Override
     public boolean onCreateOptionsMenu(android.view.Menu menu) {
@@ -132,22 +174,28 @@ public class HomeActivity extends AppCompatActivity {
     }
 
     private void vincularCuidador(String codigo, String token) {
-        api.vincularCuidador(codigo, "Bearer " + token).enqueue(new Callback<String>() {
+        api.vincularCuidador(codigo, "Bearer " + token).enqueue(new Callback<Map<String, String>>() {
             @Override
-            public void onResponse(Call<String> call, Response<String> response) {
-                if (response.isSuccessful()) {
-                    Toast.makeText(HomeActivity.this, "Paciente vinculado correctamente ✅", Toast.LENGTH_SHORT).show();
+            public void onResponse(Call<Map<String, String>> call, Response<Map<String, String>> response) {
+                if (response.isSuccessful() && response.body() != null) {
+                    String mensaje = response.body().get("mensaje");
+                    Toast.makeText(HomeActivity.this, mensaje, Toast.LENGTH_SHORT).show();
+
+                    cargarDatosUsuario(token);
+
                 } else {
                     Toast.makeText(HomeActivity.this, "Error al vincular: " + response.code(), Toast.LENGTH_SHORT).show();
                 }
             }
 
             @Override
-            public void onFailure(Call<String> call, Throwable t) {
+            public void onFailure(Call<Map<String, String>> call, Throwable t) {
                 Toast.makeText(HomeActivity.this, "Error de conexión: " + t.getMessage(), Toast.LENGTH_LONG).show();
             }
         });
     }
+
+
 
 
 }

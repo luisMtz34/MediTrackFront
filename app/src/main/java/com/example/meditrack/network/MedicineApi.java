@@ -1,11 +1,11 @@
 package com.example.meditrack.network;
 
-import com.example.meditrack.models.RequestCuidadorDto;
-import com.example.meditrack.models.RequestMedicinaDto;
-import com.example.meditrack.models.RequestPacienteDto;
-import com.example.meditrack.models.ResponseCuidadorDto;
-import com.example.meditrack.models.ResponseMedicinaDto;
-import com.example.meditrack.models.ResponsePacienteDto;
+import com.example.meditrack.dto.paciente.cuidador.RequestCuidadorDto;
+import com.example.meditrack.dto.paciente.medicina.RequestMedicinaDto;
+import com.example.meditrack.dto.paciente.paciente.RequestPacienteDto;
+import com.example.meditrack.dto.paciente.cuidador.ResponseCuidadorDto;
+import com.example.meditrack.dto.paciente.medicina.ResponseMedicinaDto;
+import com.example.meditrack.dto.paciente.paciente.ResponsePacienteDto;
 import com.example.meditrack.models.UserLoginRequest;
 
 import java.util.List;
@@ -16,7 +16,6 @@ import retrofit2.http.Body;
 import retrofit2.http.GET;
 import retrofit2.http.Header;
 import retrofit2.http.POST;
-import retrofit2.http.Path;
 import retrofit2.http.Query;
 
 public interface MedicineApi {
@@ -33,7 +32,10 @@ public interface MedicineApi {
     Call<Map<String, String>> refreshToken(@Body Map<String, String> request);
 
     @GET("pacientes/misdatos")
-    Call<ResponsePacienteDto> obtenerMisDatos();
+    Call<ResponsePacienteDto> obtenerMisDatos(
+            @Header("Authorization") String token
+    );
+
 
     @GET("medicinas/mias")
     Call<List<ResponseMedicinaDto>> obtenerMisMedicinas();
@@ -46,11 +48,15 @@ public interface MedicineApi {
             @Header("Authorization") String token
     );
 
-    @POST("pacientes/vincular")
-    Call<String> vincularCuidador(
+    @POST("pacientes/vincular-cuidador")
+    Call<Map<String, String>> vincularCuidador(
             @Query("codigo") String codigo,
             @Header("Authorization") String token
     );
+
+    @GET("cuidadores/mis-datos")
+    Call<ResponseCuidadorDto> obtenerMisDatosCuidador(@Header("Authorization") String token);
+
 
 
 

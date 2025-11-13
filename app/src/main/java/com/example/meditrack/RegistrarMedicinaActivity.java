@@ -6,9 +6,9 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-import com.example.meditrack.models.RequestMedicinaDto;
-import com.example.meditrack.models.ResponseMedicinaDto;
-import com.example.meditrack.models.ResponsePacienteDto;
+import com.example.meditrack.dto.paciente.medicina.RequestMedicinaDto;
+import com.example.meditrack.dto.paciente.medicina.ResponseMedicinaDto;
+import com.example.meditrack.dto.paciente.paciente.ResponsePacienteDto;
 import com.example.meditrack.network.MedicineApi;
 import com.example.meditrack.network.RetrofitCliente;
 import com.google.android.material.textfield.TextInputEditText;
@@ -64,17 +64,25 @@ public class RegistrarMedicinaActivity extends AppCompatActivity {
 
     // 🔹 Paso 1: obtener pacienteId desde backend
     private void obtenerPacienteYRegistrar() {
-        api.obtenerMisDatos().enqueue(new Callback<ResponsePacienteDto>() {
+        SharedPreferences prefs = getSharedPreferences("auth", MODE_PRIVATE);
+        String accessToken = prefs.getString("accessToken", null);
+
+        if (accessToken == null) {
+            Toast.makeText(this, "Token no encontrado. Inicia sesión nuevamente.", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        api.obtenerMisDatos("Bearer " + accessToken).enqueue(new Callback<ResponsePacienteDto>() {
             @Override
             public void onResponse(Call<ResponsePacienteDto> call, Response<ResponsePacienteDto> response) {
                 if (response.isSuccessful() && response.body() != null) {
                     Long pacienteId = response.body().getId();
 
-                    // Guardar pacienteId en SharedPreferences para uso futuro
-                    SharedPreferences prefs = getSharedPreferences("user_prefs", MODE_PRIVATE);
-                    prefs.edit().putLong("pacienteId", pacienteId).apply();
+                    // Guardar pacienteId
+                    SharedPreferences userPrefs = getSharedPreferences("user_prefs", MODE_PRIVATE);
+                    userPrefs.edit().putLong("pacienteId", pacienteId).apply();
 
-                    // 🔹 Paso 2: registrar la medicina usando ese pacienteId
+                    // Paso 2: registrar medicina
                     registrarMedicina(pacienteId);
 
                 } else {
@@ -88,6 +96,7 @@ public class RegistrarMedicinaActivity extends AppCompatActivity {
             }
         });
     }
+
 
     // 🔹 Paso 2: registrar medicina
     private void registrarMedicina(Long pacienteId) {

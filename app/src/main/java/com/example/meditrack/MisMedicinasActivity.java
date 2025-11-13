@@ -9,7 +9,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.meditrack.adapters.MedicinasAdapter;
-import com.example.meditrack.models.ResponseMedicinaDto;
+import com.example.meditrack.dto.paciente.medicina.ResponseMedicinaDto;
 import com.example.meditrack.network.MedicineApi;
 import com.example.meditrack.network.RetrofitCliente;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;

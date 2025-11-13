@@ -24,20 +24,25 @@ public class MainActivity extends AppCompatActivity {
             try {
                 JWT jwt = new JWT(accessToken);
 
-                // 🔹 Verificar si el token no ha expirado
                 Date expiration = jwt.getExpiresAt();
                 if (expiration != null && expiration.after(new Date())) {
-                    // Token válido → obtener info y saltar login
                     String nombre = jwt.getClaim("name").asString();
                     String rol = jwt.getClaim("rol").asString();
 
-                    Intent intent = new Intent(this, HomeActivity.class);
+                    Intent intent;
+                    if ("CUIDADOR".equalsIgnoreCase(rol)) {
+                        intent = new Intent(this, HomeCuidadorActivity.class);
+                    } else {
+                        intent = new Intent(this, HomeActivity.class);
+                    }
+
                     intent.putExtra("nombreUsuario", nombre);
                     intent.putExtra("rolUsuario", rol);
                     startActivity(intent);
                     finish();
-                    return; // 🔹 Detenemos la ejecución aquí
+                    return;
                 }
+
             } catch (Exception e) {
                 e.printStackTrace();
             }

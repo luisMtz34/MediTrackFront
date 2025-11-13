@@ -9,11 +9,9 @@ import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import androidx.annotation.Nullable;
-
 import com.auth0.android.jwt.JWT;
-import com.example.meditrack.models.RequestPacienteDto;
-import com.example.meditrack.models.ResponsePacienteDto;
+import com.example.meditrack.dto.paciente.paciente.RequestPacienteDto;
+import com.example.meditrack.dto.paciente.paciente.ResponsePacienteDto;
 import com.example.meditrack.models.TokenManager;
 import com.example.meditrack.models.UserLoginRequest;
 import com.example.meditrack.network.MedicineApi;
@@ -27,7 +25,7 @@ import retrofit2.Callback;
 import retrofit2.Response;
 
 public class RegisterPatientActivity extends Activity {
-    private EditText etName, etEmail, etPassword;
+    private EditText etName, etphoneNumber, etPassword;
     private Button btnAddPatient;
     private MedicineApi api;
 
@@ -41,7 +39,7 @@ public class RegisterPatientActivity extends Activity {
         setContentView(R.layout.activity_register_patient);
 
         etName = findViewById(R.id.etName);
-        etEmail = findViewById(R.id.etEmailRegister);
+        etphoneNumber = findViewById(R.id.etTelefonoRegister);
         etPassword = findViewById(R.id.etPassword);
         btnAddPatient = findViewById(R.id.btnAddPatient);
         tvIniciar = findViewById(R.id.tvIniciarSesion);
@@ -67,7 +65,7 @@ public class RegisterPatientActivity extends Activity {
 
     private void registrarPaciente() {
         String nombre = etName.getText().toString().trim();
-        String correo = etEmail.getText().toString().trim();
+        String correo = etphoneNumber.getText().toString().trim();
         String password = etPassword.getText().toString().trim();
 
         if (nombre.isEmpty() || correo.isEmpty() || password.isEmpty()) {
@@ -100,8 +98,8 @@ public class RegisterPatientActivity extends Activity {
         });
     }
 
-    private void loginAfterRegister(String email, String password) {
-        UserLoginRequest loginRequest = new UserLoginRequest(email, password);
+    private void loginAfterRegister(String phoneNumber, String password) {
+        UserLoginRequest loginRequest = new UserLoginRequest(phoneNumber, password);
 
         api.login(loginRequest).enqueue(new Callback<Map<String, String>>() {
             @Override

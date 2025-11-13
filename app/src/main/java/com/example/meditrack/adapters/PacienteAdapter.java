@@ -9,7 +9,7 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.meditrack.R;
-import com.example.meditrack.models.ResponsePacienteDto;
+import com.example.meditrack.dto.paciente.paciente.ResponsePacienteDto;
 
 import java.util.List;
 
@@ -37,8 +37,8 @@ public class PacienteAdapter extends RecyclerView.Adapter<PacienteAdapter.Pacien
     @Override
     public void onBindViewHolder(@NonNull PacienteViewHolder holder, int position) {
         ResponsePacienteDto paciente = pacientes.get(position);
-        holder.tvNombre.setText(paciente.getNombre());
-        holder.tvDetalles.setText("Correo: " + paciente.getEmail());
+        holder.tvNombre.setText(paciente.getName());
+        holder.tvDetalles.setText("Número de teléfono: " + paciente.getphoneNumber());
         holder.itemView.setOnClickListener(v -> listener.onClick(paciente));
     }
 
