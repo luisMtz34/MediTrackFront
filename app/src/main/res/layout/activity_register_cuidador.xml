@@ -12,6 +12,7 @@
 
     <!-- Ícono superior -->
 
+
     <com.google.android.material.imageview.ShapeableImageView
         android:id="@+id/btnBack"
         android:layout_width="75dp"
@@ -19,14 +20,13 @@
         android:layout_marginStart="16dp"
         android:layout_marginTop="40dp"
         android:clickable="true"
+        android:contentDescription="Regresar"
         android:focusable="true"
         android:padding="8dp"
-        android:contentDescription="Regresar"
         android:src="@drawable/ic_arrow_back"
         android:tint="#5063C8"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
-
 
     <ImageView
         android:id="@+id/imgIconCuidador"

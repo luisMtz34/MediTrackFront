@@ -3,6 +3,14 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- Permisos necesarios -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_ALARM" />
+    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
 
     <application
         android:usesCleartextTraffic="true"
@@ -68,6 +76,33 @@
             android:exported="true"
             android:label="home"
             android:theme="@style/Theme.Meditrack" />
+
+
+        <activity
+            android:name=".AlarmaActivity"
+            android:exported="true"
+            android:showWhenLocked="true"
+            android:turnScreenOn="true"
+            android:theme="@style/Theme.AppCompat.DayNight.NoActionBar"
+            android:launchMode="singleInstance"
+            android:excludeFromRecents="true" />
+
+        <activity
+            android:name=".SetAlarmaActivity"
+            android:exported="true"
+            android:label="home"
+            android:theme="@style/Theme.Meditrack" />
+
+        <receiver
+            android:name=".alarma.AlarmReceiver"
+            android:exported="true" />
+
+        <!-- Servicio en primer plano (necesario para reproducir sonido con la app cerrada) -->
+        <service
+            android:name=".alarma.AlarmService"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback" />
+
 
     </application>
 
