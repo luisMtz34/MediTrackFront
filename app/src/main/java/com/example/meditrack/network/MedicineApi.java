@@ -1,5 +1,7 @@
 package com.example.meditrack.network;
 
+import com.example.meditrack.dto.paciente.alarma.AlarmaRequestDto;
+import com.example.meditrack.dto.paciente.alarma.AlarmaResponseDto;
 import com.example.meditrack.dto.paciente.cuidador.RequestCuidadorDto;
 import com.example.meditrack.dto.paciente.medicina.RequestMedicinaDto;
 import com.example.meditrack.dto.paciente.paciente.RequestPacienteDto;
@@ -16,6 +18,7 @@ import retrofit2.http.Body;
 import retrofit2.http.GET;
 import retrofit2.http.Header;
 import retrofit2.http.POST;
+import retrofit2.http.Path;
 import retrofit2.http.Query;
 
 public interface MedicineApi {
@@ -57,6 +60,12 @@ public interface MedicineApi {
     @GET("cuidadores/mis-datos")
     Call<ResponseCuidadorDto> obtenerMisDatosCuidador(@Header("Authorization") String token);
 
+
+    @POST("/alarmas/crear")
+    Call<AlarmaResponseDto> crearAlarma(@Body AlarmaRequestDto request);
+
+    @GET("alarmas/mias")
+    Call<List<AlarmaResponseDto>> verMisAlarmas();
 
 
 

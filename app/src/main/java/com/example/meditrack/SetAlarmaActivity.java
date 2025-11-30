@@ -5,12 +5,14 @@ import android.app.PendingIntent;
 import android.app.TimePickerDialog;
 import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ListView;
 import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -18,10 +20,13 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.meditrack.alarma.AlarmReceiver;
+import com.example.meditrack.dto.paciente.alarma.AlarmaRequestDto;
+import com.example.meditrack.dto.paciente.alarma.AlarmaResponseDto;
 import com.example.meditrack.dto.paciente.medicina.ResponseMedicinaDto;
 import com.example.meditrack.network.MedicineApi;
 import com.example.meditrack.network.RetrofitCliente;
 import com.google.android.material.imageview.ShapeableImageView;
+
 
 import java.util.ArrayList;
 import java.util.Calendar;
@@ -41,13 +46,17 @@ public class SetAlarmaActivity extends AppCompatActivity {
     private Button btnSeleccionarHora, btnProgramar;
     private TextView tvHoraSeleccionada;
     private Calendar horaSeleccionada; // para guardar la hora elegida
+    private long pacienteId;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_set_alarma);
 
-        // Permisos -> los de antes, no los toco
+        SharedPreferences userPrefs = getSharedPreferences("user_prefs", MODE_PRIVATE);
+        pacienteId = userPrefs.getLong("pacienteId", -1);
+
+
         AlarmManager alarmManager = (AlarmManager) getSystemService(Context.ALARM_SERVICE);
         if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S) {
             if (!alarmManager.canScheduleExactAlarms()) {
@@ -76,6 +85,7 @@ public class SetAlarmaActivity extends AppCompatActivity {
         api = RetrofitCliente.getClient(this).create(MedicineApi.class);
 
         cargarMedicinas();
+        cargarAlarmas();
 
         btnSeleccionarHora.setOnClickListener(v -> mostrarSelectorHora());
         btnProgramar.setOnClickListener(v -> programarAlarma());
@@ -87,8 +97,8 @@ public class SetAlarmaActivity extends AppCompatActivity {
             public void onResponse(Call<List<ResponseMedicinaDto>> call, Response<List<ResponseMedicinaDto>> response) {
                 if (response.isSuccessful() && response.body() != null) {
                     listaMedicinas = response.body();
-
                     List<String> nombres = new ArrayList<>();
+
                     for (ResponseMedicinaDto med : listaMedicinas) {
                         nombres.add(med.getNombre());
                     }
@@ -101,6 +111,8 @@ public class SetAlarmaActivity extends AppCompatActivity {
 
                     spMedicinas.setAdapter(adapter);
 
+                    cargarAlarmas();
+
                 } else {
                     Toast.makeText(SetAlarmaActivity.this, "Error al cargar medicinas", Toast.LENGTH_SHORT).show();
                 }
@@ -109,6 +121,44 @@ public class SetAlarmaActivity extends AppCompatActivity {
             @Override
             public void onFailure(Call<List<ResponseMedicinaDto>> call, Throwable t) {
                 Toast.makeText(SetAlarmaActivity.this, "Fallo conexión: " + t.getMessage(), Toast.LENGTH_SHORT).show();
+            }
+        });
+    }
+
+
+    private void cargarAlarmas() {
+        api.verMisAlarmas().enqueue(new Callback<List<AlarmaResponseDto>>() {
+            @Override
+            public void onResponse(Call<List<AlarmaResponseDto>> call, Response<List<AlarmaResponseDto>> response) {
+                if (response.isSuccessful() && response.body() != null) {
+
+                    List<String> datos = new ArrayList<>();
+
+                    for (AlarmaResponseDto a : response.body()) {
+                        String texto = a.getMedicinaNombre() + " - " + a.getHora();
+
+                        datos.add(texto);
+                    }
+
+                    ArrayAdapter<String> adapter = new ArrayAdapter<>(
+                            SetAlarmaActivity.this,
+                            android.R.layout.simple_list_item_1,
+                            datos
+                    );
+
+                    ListView list = findViewById(R.id.listAlarmas);
+                    list.setAdapter(adapter);
+
+                } else {
+                    Toast.makeText(SetAlarmaActivity.this,
+                            "Error al cargar alarmas", Toast.LENGTH_SHORT).show();
+                }
+            }
+
+            @Override
+            public void onFailure(Call<List<AlarmaResponseDto>> call, Throwable t) {
+                Toast.makeText(SetAlarmaActivity.this,
+                        "Error de conexión: " + t.getMessage(), Toast.LENGTH_SHORT).show();
             }
         });
     }
@@ -160,7 +210,7 @@ public class SetAlarmaActivity extends AppCompatActivity {
 
         Intent intent = new Intent(this, AlarmReceiver.class);
         intent.putExtra("medicamento", medicinaSeleccionada.getNombre());
-        intent.putExtra("medId", medicinaSeleccionada.getId()); // por si después lo ocupas
+        intent.putExtra("medId", medicinaSeleccionada.getId());
 
         PendingIntent pendingIntent = PendingIntent.getBroadcast(
                 this,
@@ -180,7 +230,42 @@ public class SetAlarmaActivity extends AppCompatActivity {
         Toast.makeText(this,
                 "Alarma programada para " + spMedicinas.getSelectedItem().toString(),
                 Toast.LENGTH_LONG).show();
+
+
+        AlarmaRequestDto request = new AlarmaRequestDto();
+        request.setPacienteId(pacienteId);
+        request.setMedicinaId(medicinaSeleccionada.getId());
+        request.setHora(String.format("%02d:%02d",
+                horaSeleccionada.get(Calendar.HOUR_OF_DAY),
+                horaSeleccionada.get(Calendar.MINUTE)
+        ));
+
+        api.crearAlarma(request).enqueue(new Callback<AlarmaResponseDto>() {
+            @Override
+            public void onResponse(Call<AlarmaResponseDto> call, Response<AlarmaResponseDto> response) {
+                if (response.isSuccessful()) {
+                    Toast.makeText(SetAlarmaActivity.this,
+                            "Alarma guardada en el servidor",
+                            Toast.LENGTH_SHORT).show();
+                    cargarAlarmas();
+                } else {
+                    Toast.makeText(SetAlarmaActivity.this,
+                            "Error al guardar la alarma",
+                            Toast.LENGTH_SHORT).show();
+                }
+            }
+
+            @Override
+            public void onFailure(Call<AlarmaResponseDto> call, Throwable t) {
+                Toast.makeText(SetAlarmaActivity.this,
+                        "Fallo al conectar con el servidor: " + t.getMessage(),
+                        Toast.LENGTH_SHORT).show();
+            }
+        });
     }
+
+
+
 
 }
 

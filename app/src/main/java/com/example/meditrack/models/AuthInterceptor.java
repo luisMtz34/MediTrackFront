@@ -90,7 +90,7 @@ public class AuthInterceptor implements Interceptor {
 
         try {
             Retrofit retrofit = new Retrofit.Builder()
-                    .baseUrl("http://10.0.2.2:8082/")
+                    .baseUrl("http://10.221.65.42:8082/")
                     .addConverterFactory(GsonConverterFactory.create())
                     .build();
 
