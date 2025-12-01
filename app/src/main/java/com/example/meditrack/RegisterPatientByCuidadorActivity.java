@@ -26,12 +26,13 @@ public class RegisterPatientByCuidadorActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_register_patient_by_cuidador);
+        setContentView(R.layout.activity_register_patient_by_cuidador); // tu nuevo XML
 
-        etNombre = findViewById(R.id.etNombrePacienteC);
-        etTelefono = findViewById(R.id.etTelefonoPacienteC);
-        etPassword = findViewById(R.id.etPasswordPacienteC);
-        btnRegistrar = findViewById(R.id.btnRegistrarPacienteC);
+        // Vincular vistas del nuevo layout
+        etNombre = findViewById(R.id.etName);
+        etTelefono = findViewById(R.id.etTelefonoRegister);
+        etPassword = findViewById(R.id.etPassword);
+        btnRegistrar = findViewById(R.id.btnAddPatient);
 
         api = RetrofitCliente.getClient(this).create(MedicineApi.class);
 

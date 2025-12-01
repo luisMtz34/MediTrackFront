@@ -128,7 +128,7 @@ public class HomeCuidadorActivity extends AppCompatActivity {
     @Override
     public void onResume() {
         super.onResume();
-        cargarPacientes(accessToken); // vuelve a llamar al endpoint
+        cargarPacientes(accessToken);
     }
 
 
