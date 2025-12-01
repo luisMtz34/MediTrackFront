@@ -16,4 +16,10 @@
         android:title="Vincular Cuidador"
         android:icon="@android:drawable/ic_menu_manage"
         app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_update_paciente"
+        android:title="Ver mis datos"
+        android:icon="@android:drawable/ic_menu_manage"
+        app:showAsAction="never" />
 </menu>

@@ -150,7 +150,11 @@ public class HomeActivity extends AppCompatActivity {
         } else if (id == R.id.action_vincular_cuidador) {
             mostrarDialogoVincularCuidador(accessToken);
             return true;
+        }else if (id == R.id.action_update_paciente) {
+            startActivity(new Intent(this, PerfilPacienteActivity.class));
+            return true;
         }
+
 
         return super.onOptionsItemSelected(item);
     }

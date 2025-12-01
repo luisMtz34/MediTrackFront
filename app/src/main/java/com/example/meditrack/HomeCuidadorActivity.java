@@ -35,6 +35,7 @@ public class HomeCuidadorActivity extends AppCompatActivity {
     private FloatingActionButton btnAgregarPaciente;
     private MedicineApi api;
 
+    String accessToken;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -55,7 +56,7 @@ public class HomeCuidadorActivity extends AppCompatActivity {
         // API y token
         api = RetrofitCliente.getClient(this).create(MedicineApi.class);
         TokenManager tokenManager = new TokenManager(this);
-        String accessToken = tokenManager.getAccessToken();
+        accessToken = tokenManager.getAccessToken();
 
         // Mostrar nombre desde el token
         if (accessToken != null) {
@@ -72,7 +73,7 @@ public class HomeCuidadorActivity extends AppCompatActivity {
 
         // Botón agregar paciente
         btnAgregarPaciente.setOnClickListener(v ->
-                startActivity(new Intent(this, RegisterPatientActivity.class)));
+                startActivity(new Intent(this, RegisterPatientByCuidadorActivity.class)));
     }
 
     private void cargarDatosCuidador(String token) {
@@ -123,6 +124,13 @@ public class HomeCuidadorActivity extends AppCompatActivity {
         getMenuInflater().inflate(R.menu.menu_home_cuidador, menu);
         return true;
     }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        cargarPacientes(accessToken); // vuelve a llamar al endpoint
+    }
+
 
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {

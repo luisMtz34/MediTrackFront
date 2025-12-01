@@ -93,11 +93,24 @@
             android:label="home"
             android:theme="@style/Theme.Meditrack" />
 
+        <activity
+            android:name=".PerfilPacienteActivity"
+            android:exported="true"
+            android:label="home"
+            android:theme="@style/Theme.Meditrack" />
+
+        <activity
+            android:name=".RegisterPatientByCuidadorActivity"
+            android:exported="true"
+            android:label="home"
+            android:theme="@style/Theme.Meditrack" />
+
         <receiver
             android:name=".alarma.AlarmReceiver"
             android:exported="true" />
 
-        <!-- Servicio en primer plano (necesario para reproducir sonido con la app cerrada) -->
+
+
         <service
             android:name=".alarma.AlarmService"
             android:exported="false"

@@ -8,6 +8,8 @@ import com.example.meditrack.dto.paciente.paciente.RequestPacienteDto;
 import com.example.meditrack.dto.paciente.cuidador.ResponseCuidadorDto;
 import com.example.meditrack.dto.paciente.medicina.ResponseMedicinaDto;
 import com.example.meditrack.dto.paciente.paciente.ResponsePacienteDto;
+import com.example.meditrack.dto.paciente.paciente.ResponsePacientePerfilDto;
+import com.example.meditrack.dto.paciente.paciente.UpdatePacientePerfilDto;
 import com.example.meditrack.models.UserLoginRequest;
 
 import java.util.List;
@@ -18,6 +20,7 @@ import retrofit2.http.Body;
 import retrofit2.http.GET;
 import retrofit2.http.Header;
 import retrofit2.http.POST;
+import retrofit2.http.PUT;
 import retrofit2.http.Path;
 import retrofit2.http.Query;
 
@@ -67,6 +70,20 @@ public interface MedicineApi {
     @GET("alarmas/mias")
     Call<List<AlarmaResponseDto>> verMisAlarmas();
 
+    @PUT("pacientes/{id}/perfil")
+    Call<ResponsePacienteDto> actualizarPerfilPaciente(
+            @Path("id") Long id,
+            @Body UpdatePacientePerfilDto dto
+    );
+
+    @GET("pacientes/perfil")
+    Call<ResponsePacientePerfilDto> obtenerPerfil();
+
+    @POST("cuidadores/registrar-paciente")
+    Call<ResponsePacienteDto> registrarPacienteDesdeCuidador(
+            @Header("Authorization") String token,
+            @Body RequestPacienteDto request
+    );
 
 
 }
