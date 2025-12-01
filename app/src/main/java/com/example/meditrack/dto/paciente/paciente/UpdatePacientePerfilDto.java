@@ -9,6 +9,9 @@ public class UpdatePacientePerfilDto {
     private String curp;
     private List<String> enfermedadesCronicas;
 
+    public UpdatePacientePerfilDto() {
+    }
+
     public UpdatePacientePerfilDto(String nombre, String password, Integer edad, String curp, List<String> enfermedadesCronicas) {
         this.nombre = nombre;
         this.password = password;

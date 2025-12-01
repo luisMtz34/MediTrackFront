@@ -17,6 +17,7 @@ import java.util.Map;
 
 import retrofit2.Call;
 import retrofit2.http.Body;
+import retrofit2.http.DELETE;
 import retrofit2.http.GET;
 import retrofit2.http.Header;
 import retrofit2.http.POST;
@@ -84,6 +85,22 @@ public interface MedicineApi {
             @Header("Authorization") String token,
             @Body RequestPacienteDto request
     );
+
+    @GET("cuidadores/pacientes/{id}")
+    Call<ResponsePacientePerfilDto> obtenerPacientePorId(
+            @Header("Authorization") String token,
+            @Path("id") Long pacienteId
+    );
+
+    @PUT("cuidadores/pacientes/{id}/perfil")
+    Call<ResponsePacientePerfilDto> actualizarPerfilPaciente(
+            @Header("Authorization") String token,
+            @Path("id") Long pacienteId,
+            @Body UpdatePacientePerfilDto updateDto
+    );
+
+    @DELETE("cuidadores/{id}/desvincular")
+    Call<Void> desvincularPaciente(@Header("Authorization") String token, @Path("id") Long pacienteId);
 
 
 }

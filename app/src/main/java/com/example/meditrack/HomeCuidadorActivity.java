@@ -103,8 +103,11 @@ public class HomeCuidadorActivity extends AppCompatActivity {
             public void onResponse(Call<List<ResponsePacienteDto>> call, Response<List<ResponsePacienteDto>> response) {
                 if (response.isSuccessful() && response.body() != null) {
                     adapter = new PacienteAdapter(response.body(), paciente -> {
-                        // puedes abrir DetallePacienteActivity aquí
+                        Intent intent = new Intent(HomeCuidadorActivity.this, EditPacienteActivity.class);
+                        intent.putExtra("pacienteId", paciente.getId());
+                        startActivity(intent);
                     });
+
                     recyclerPacientes.setAdapter(adapter);
                 } else {
                     Toast.makeText(HomeCuidadorActivity.this, "No se pudieron cargar los pacientes", Toast.LENGTH_SHORT).show();
