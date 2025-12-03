@@ -111,5 +111,10 @@ public interface MedicineApi {
     @PUT("/medicinas/{id}")
     Call<ResponseMedicinaDto> actualizarMedicina(@Path("id") Long id, @Body RequestMedicinaDto dto);
 
+    @PUT("alarmas/{id}/editar")
+    Call<AlarmaResponseDto> editarAlarma(@Path("id") Long alarmaId, @Body AlarmaRequestDto dto);
+
+    @DELETE("alarmas/{id}/eliminar")
+    Call<Map<String, String>> eliminarAlarma(@Path("id") Long alarmaId);
 
 }
