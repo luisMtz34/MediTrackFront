@@ -123,6 +123,13 @@
             android:label="home"
             android:theme="@style/Theme.Meditrack" />
 
+
+        <activity
+            android:name=".CuidadorActivity"
+            android:exported="true"
+            android:label="home"
+            android:theme="@style/Theme.Meditrack" />
+
         <receiver
             android:name=".alarma.AlarmReceiver"
             android:exported="true" />

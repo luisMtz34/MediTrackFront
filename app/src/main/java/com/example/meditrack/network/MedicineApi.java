@@ -102,6 +102,8 @@ public interface MedicineApi {
     @DELETE("cuidadores/{id}/desvincular")
     Call<Void> desvincularPaciente(@Header("Authorization") String token, @Path("id") Long pacienteId);
 
+    @DELETE("pacientes/desvincular-cuidador")
+    Call<Map<String, String>> desvincularCuidador(@Header("Authorization") String token);
 
     @DELETE("/medicinas/{id}")
     Call<Void> eliminarMedicina(@Path("id") Long id);

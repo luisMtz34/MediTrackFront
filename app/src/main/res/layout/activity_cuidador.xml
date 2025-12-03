@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:id="@+id/tvTitulo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Gestión de Cuidador"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:paddingBottom="10dp"/>
+
+        <TextView
+            android:id="@+id/tvCuidadorActual"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Cuidador actual: Cargando..."
+            android:textSize="16sp"
+            android:paddingBottom="20dp"/>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/inputCodigoCuidador"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Código del cuidador"/>
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <Button
+            android:id="@+id/btnVincular"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Vincular"
+            android:layout_marginTop="20dp"/>
+
+        <Button
+            android:id="@+id/btnCambiarCuidador"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Cambiar Cuidador"
+            android:layout_marginTop="10dp"/>
+
+        <Button
+            android:id="@+id/btnDesvincular"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Desvincular"
+            android:layout_marginTop="10dp"
+            android:textColor="@android:color/holo_red_light"/>
+
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

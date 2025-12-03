@@ -62,8 +62,8 @@ public class HomeActivity extends AppCompatActivity {
         listaServicios.add(new Servicio("Medicamentos", R.drawable.medicamento, Color.parseColor("#FFC107")));
         listaServicios.add(new Servicio("Horarios", R.drawable.tomarmedicamentos, Color.parseColor("#4CAF50")));
 
+        listaServicios.add(new Servicio("Cuidador", R.drawable.corazon, Color.parseColor("#FF9800")));
         listaServicios.add(new Servicio("Emergencia", R.drawable.emergencia, Color.parseColor("#F44336")));
-        listaServicios.add(new Servicio("Monitoreo", R.drawable.corazon, Color.parseColor("#FF9800")));
 
         adapter = new ServicioAdapter(this, listaServicios, servicio -> {
             switch (servicio.getNombre()) {
@@ -73,9 +73,9 @@ public class HomeActivity extends AppCompatActivity {
                 case "Horarios":
                     startActivity(new Intent(HomeActivity.this, SetAlarmaActivity.class));
                     break;
-//                case "Monitoreo":
-//                    startActivity(new Intent(HomeActivity.this, MonitoreoActivity.class));
-//                    break;
+                case "Cuidador":
+                    startActivity(new Intent(HomeActivity.this, CuidadorActivity.class));
+                    break;
 //                case "Doctores":
 //                    startActivity(new Intent(HomeActivity.this, DoctoresActivity.class));
 //                    break;
