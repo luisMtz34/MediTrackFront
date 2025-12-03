@@ -111,6 +111,18 @@
             android:label="home"
             android:theme="@style/Theme.Meditrack" />
 
+        <activity
+            android:name=".DetalleMedicinaActivity"
+            android:exported="true"
+            android:label="home"
+            android:theme="@style/Theme.Meditrack" />
+
+        <activity
+            android:name=".EditarMedicinaActivity"
+            android:exported="true"
+            android:label="home"
+            android:theme="@style/Theme.Meditrack" />
+
         <receiver
             android:name=".alarma.AlarmReceiver"
             android:exported="true" />

@@ -18,9 +18,17 @@ import java.util.Locale;
 public class MedicinasAdapter extends RecyclerView.Adapter<MedicinasAdapter.MedicinaViewHolder> {
 
     private List<ResponseMedicinaDto> medicinas;
+    private OnMedicinaClickListener listener;
 
-    public MedicinasAdapter(List<ResponseMedicinaDto> medicinas) {
+    // 🔥 Interface para manejar clics
+    public interface OnMedicinaClickListener {
+        void onMedicinaClick(ResponseMedicinaDto medicina);
+    }
+
+    // Constructor actualizado para aceptar el listener
+    public MedicinasAdapter(List<ResponseMedicinaDto> medicinas, OnMedicinaClickListener listener) {
         this.medicinas = medicinas;
+        this.listener = listener;
     }
 
     @NonNull
@@ -34,10 +42,14 @@ public class MedicinasAdapter extends RecyclerView.Adapter<MedicinasAdapter.Medi
     @Override
     public void onBindViewHolder(@NonNull MedicinaViewHolder holder, int position) {
         ResponseMedicinaDto med = medicinas.get(position);
+
         holder.tvNombre.setText(med.getNombre());
         holder.tvForma.setText(med.getDosageForm());
         holder.tvFecha.setText(new SimpleDateFormat("dd/MM/yyyy", Locale.getDefault())
                 .format(med.getExpirationDate()));
+
+        // 🔥 Evento de clic
+        holder.itemView.setOnClickListener(v -> listener.onMedicinaClick(med));
     }
 
     @Override

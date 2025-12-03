@@ -44,7 +44,17 @@ public class MisMedicinasActivity extends AppCompatActivity {
         recyclerMedicinas = findViewById(R.id.recyclerMedicinas);
 
         recyclerMedicinas.setLayoutManager(new LinearLayoutManager(this));
-        adapter = new MedicinasAdapter(new ArrayList<>());
+        adapter = new MedicinasAdapter(new ArrayList<>(), medicinaSeleccionada -> {
+            Intent intent = new Intent(MisMedicinasActivity.this, DetalleMedicinaActivity.class);
+
+            // Pasamos datos
+            intent.putExtra("id", medicinaSeleccionada.getId());
+            intent.putExtra("nombre", medicinaSeleccionada.getNombre());
+            intent.putExtra("forma", medicinaSeleccionada.getDosageForm());
+            intent.putExtra("fecha", medicinaSeleccionada.getExpirationDate().getTime());
+
+            startActivity(intent);
+        });
         recyclerMedicinas.setAdapter(adapter);
 
         api = RetrofitCliente.getClient(this).create(MedicineApi.class);
